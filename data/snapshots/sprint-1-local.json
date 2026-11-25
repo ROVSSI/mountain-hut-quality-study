@@ -1,0 +1,216 @@
+{
+  "name": "sprint-1-local",
+  "source": "SonarQube Community Build 26.11.0.134175 (local)",
+  "fetchedAt": "2026-11-25T18:48:30.614Z",
+  "analysis": {
+    "revision": "1493f97",
+    "coverage": 96.9,
+    "complexity": 1239,
+    "reliability_rating": 4,
+    "code_smells": 5,
+    "duplicated_lines_density": 0,
+    "security_rating": 2,
+    "sqale_debt_ratio": 0,
+    "security_hotspots": 0,
+    "sqale_index": 82,
+    "sqale_rating": 1,
+    "bugs": 3,
+    "cognitive_complexity": 601,
+    "duplicated_blocks": 0,
+    "ncloc": 7505,
+    "vulnerabilities": 1
+  },
+  "issues": [
+    {
+      "key": "f8a1e780-e462-4ad0-ab1b-bdc6314cad0f",
+      "rule": "javascript:S2871",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "file": "client/src/hooks/useAvailabilityDays.js",
+      "line": 11,
+      "message": "Provide a compare function to avoid sorting elements alphabetically.",
+      "effort": "10min",
+      "tags": [
+        "type-dependent",
+        "bad-practice"
+      ]
+    },
+    {
+      "key": "f0ca76ae-187b-44b4-aa5b-a01ad2751125",
+      "rule": "javascript:S7773",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "client/src/lib/bookingDates.js",
+      "line": 32,
+      "message": "Prefer `Number.NaN` over `NaN`.",
+      "effort": "2min",
+      "tags": [
+        "convention",
+        "es2015",
+        "editable-source"
+      ]
+    },
+    {
+      "key": "e4565595-7b71-45bc-851a-a638cb1b60c5",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/lib/validateAuthForms.js",
+      "line": 7,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "77fd8b90-0c4f-49db-a682-3439d44e0d54",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/lib/validateAuthForms.js",
+      "line": 8,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "1be2c674-30a4-4767-9f0b-faee54d3920c",
+      "rule": "javascript:S9383",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/pages/BookTablePage/BookTablePage.jsx",
+      "line": 56,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "tags": [
+        "async",
+        "es2017",
+        "type-dependent",
+        "promise"
+      ]
+    },
+    {
+      "key": "fec00e5b-c34c-44a8-bc98-9a1f01c0aaf1",
+      "rule": "javascript:S9383",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/pages/BookTablePage/BookTablePage.jsx",
+      "line": 71,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "tags": [
+        "async",
+        "es2017",
+        "type-dependent",
+        "promise"
+      ]
+    },
+    {
+      "key": "3ed56f68-8afc-4e0d-81aa-7b862cd6dedd",
+      "rule": "javascript:S5689",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "server/src/app.js",
+      "line": 140,
+      "message": "This framework implicitly discloses version information by default. Make sure it is safe here.",
+      "effort": "5min",
+      "tags": [
+        "cwe",
+        "express.js",
+        "former-hotspot"
+      ]
+    },
+    {
+      "key": "f0730383-977a-4ea6-9653-6f2606b7d81e",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/dto/auth.js",
+      "line": 8,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "b2629073-5286-4d44-bb07-c979e692f8cd",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/dto/auth.js",
+      "line": 9,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    }
+  ],
+  "hotspots": []
+}

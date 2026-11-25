@@ -1,0 +1,4 @@
+sprint,revision,source,ncloc,code_smells,debt_min,bugs,vulnerabilities,hotspots,duplication_pct,coverage_server_pct,reliability_rating,security_rating,cognitive_complexity
+1,1493f97,local,7505,5,82,3,1,0,0.0,96.9,D,B,601
+2,595796b,local,12749,9,162,7,2,0,0.2,97.3,D,B,1066
+2,5bc9def,cloud,12786,9,162,7,3,0,0.2,97.3,D,B,1066

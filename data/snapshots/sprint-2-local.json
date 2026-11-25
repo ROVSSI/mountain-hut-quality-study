@@ -1,0 +1,397 @@
+{
+  "name": "sprint-2-local",
+  "source": "SonarQube Community Build 26.11.0.134175 (local)",
+  "fetchedAt": "2026-11-25T18:48:30.800Z",
+  "analysis": {
+    "revision": "595796b",
+    "coverage": 97.3,
+    "complexity": 2245,
+    "reliability_rating": 4,
+    "code_smells": 9,
+    "duplicated_lines_density": 0.2,
+    "security_rating": 2,
+    "sqale_debt_ratio": 0,
+    "security_hotspots": 0,
+    "sqale_index": 162,
+    "sqale_rating": 1,
+    "bugs": 7,
+    "cognitive_complexity": 1066,
+    "duplicated_blocks": 2,
+    "ncloc": 12749,
+    "vulnerabilities": 2
+  },
+  "issues": [
+    {
+      "key": "0dc7a195-d60d-4c04-86e1-a987bb5d394e",
+      "rule": "javascript:S2871",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "file": "client/src/hooks/useAvailabilityDays.js",
+      "line": 11,
+      "message": "Provide a compare function to avoid sorting elements alphabetically.",
+      "effort": "10min",
+      "tags": [
+        "type-dependent",
+        "bad-practice"
+      ]
+    },
+    {
+      "key": "173978ff-6582-4010-aa13-7ff13c833a82",
+      "rule": "javascript:S7773",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "client/src/lib/bookingDates.js",
+      "line": 32,
+      "message": "Prefer `Number.NaN` over `NaN`.",
+      "effort": "2min",
+      "tags": [
+        "convention",
+        "es2015",
+        "editable-source"
+      ]
+    },
+    {
+      "key": "6f22ad00-2eff-4234-94b5-b62898d4cd45",
+      "rule": "javascript:S2871",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "file": "client/src/lib/dietaryNeeds.js",
+      "line": 136,
+      "message": "Provide a compare function to avoid sorting elements alphabetically.",
+      "effort": "10min",
+      "tags": [
+        "type-dependent",
+        "bad-practice"
+      ]
+    },
+    {
+      "key": "fe9ba18f-9fe9-45fe-af9f-1fc1686af68b",
+      "rule": "javascript:S2871",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "file": "client/src/lib/dietaryNeeds.js",
+      "line": 136,
+      "message": "Provide a compare function to avoid sorting elements alphabetically.",
+      "effort": "10min",
+      "tags": [
+        "type-dependent",
+        "bad-practice"
+      ]
+    },
+    {
+      "key": "380e9ddd-df8e-4197-8ce3-08fcf31684a3",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/lib/hikers.js",
+      "line": 16,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "3f1ff530-3819-41f9-9a14-b48650395e8e",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/lib/hikers.js",
+      "line": 17,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "1016276b-6817-44b4-84b9-59d2e5c86c20",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/lib/validateAuthForms.js",
+      "line": 7,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "40b280ea-28d8-4677-b4d4-577e599512e4",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/lib/validateAuthForms.js",
+      "line": 8,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "8050c30e-d1e5-41ce-98d9-932e21eb2e62",
+      "rule": "javascript:S9383",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/pages/BookTablePage/BookTablePage.jsx",
+      "line": 61,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "tags": [
+        "async",
+        "es2017",
+        "type-dependent",
+        "promise"
+      ]
+    },
+    {
+      "key": "0dd15c81-f223-41a4-a6c7-f77770903e87",
+      "rule": "javascript:S9383",
+      "type": "BUG",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/pages/BookTablePage/BookTablePage.jsx",
+      "line": 81,
+      "message": "Promises must be awaited, end with a call to .catch, end with a call to .then with a rejection handler or be explicitly marked as ignored with the `void` operator.",
+      "effort": "5min",
+      "tags": [
+        "async",
+        "es2017",
+        "type-dependent",
+        "promise"
+      ]
+    },
+    {
+      "key": "9bfff383-e698-4529-86a1-d116e5fb1650",
+      "rule": "docker:S6471",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "demo/Dockerfile",
+      "line": 18,
+      "message": "Setting the default user as \"root\" might unnecessarily make the application unsafe. Make sure it is safe here.",
+      "effort": "15min",
+      "tags": [
+        "cwe",
+        "dockerfile",
+        "former-hotspot"
+      ]
+    },
+    {
+      "key": "79120ad2-7975-4104-af22-202ee6519162",
+      "rule": "javascript:S5689",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "server/src/app.js",
+      "line": 219,
+      "message": "This framework implicitly discloses version information by default. Make sure it is safe here.",
+      "effort": "5min",
+      "tags": [
+        "cwe",
+        "express.js",
+        "former-hotspot"
+      ]
+    },
+    {
+      "key": "d0de64d4-3aa0-4a11-a9ff-f8804c9273cc",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/config.js",
+      "line": 88,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "46a4557d-0458-43ff-8e74-319d15b446c5",
+      "rule": "javascript:S2871",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "file": "server/src/domain/bookingConfirmation.js",
+      "line": 71,
+      "message": "Provide a compare function to avoid sorting elements alphabetically.",
+      "effort": "10min",
+      "tags": [
+        "type-dependent",
+        "bad-practice"
+      ]
+    },
+    {
+      "key": "fee6873f-e4eb-4bab-8c16-00b0cacb5a04",
+      "rule": "javascript:S2871",
+      "type": "BUG",
+      "severity": "CRITICAL",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "HIGH"
+        }
+      ],
+      "file": "server/src/domain/bookingConfirmation.js",
+      "line": 71,
+      "message": "Provide a compare function to avoid sorting elements alphabetically.",
+      "effort": "10min",
+      "tags": [
+        "type-dependent",
+        "bad-practice"
+      ]
+    },
+    {
+      "key": "49dfba6a-46af-4ccf-92ff-80654c3861ed",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/domain/passwordReset.js",
+      "line": 9,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "b01a270a-5ede-4683-9a92-3bfbf7d960a6",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/dto/fields.js",
+      "line": 8,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "5c16e091-e261-402c-a14a-0a988099069f",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/dto/fields.js",
+      "line": 9,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    }
+  ],
+  "hotspots": []
+}
