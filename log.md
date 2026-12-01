@@ -49,3 +49,44 @@
   - `javascript:S9383` promise not awaited or handled (bug, major): 2 then 2.
 - The debt is small in absolute terms (under 3 hours), but the trend and the repeated rules point to habits,
   not to single mistakes. That is the starting point for choosing the improvements.
+
+## 2026-11-30: Sprint 3 starting point
+
+- **Observed.** Snapshot `sprint-3-before-td` (qa, 28 Nov, 42dfd9a): 3 vulnerabilities, 7 bugs, 12 code smells,
+  security rating B, reliability rating D, maintainability A, coverage 91.6%, 14,227 lines of code.
+- **Decision.** Pay back the debt in the order security, reliability, maintainability, with 2 hours per sprint
+  (YouTrack task MH-171). A vulnerability can hurt the users, a bug gives a wrong result, a smell only makes the
+  code harder to change. One pull request per kind of debt, so the effect of each one on its rating can be
+  measured on its own.
+
+## 2026-11-30: Security fixes (team PR 195)
+
+- **Observed.** Two rules. `S5689`: Express names itself in every answer (header `X-Powered-By`), which tells an
+  attacker the framework. `S5145`: log injection, a name with a line break reaches a log and could forge a fake
+  line in it.
+- **Decision.** `S5689`: turn the header off (`app.disable('x-powered-by')`), with a test. `S5145`: refuse a line
+  break at the input (`requireText` in `dto/fields.js`, 400), with tests. The rule of the app is that a name is on
+  one line, so refusing the bad value is better than cleaning it later at the log.
+- **Result.** Snapshot `sprint-3-after-security` (1 Dec, 996db47): vulnerabilities from 3 to 1.
+
+## 2026-12-01: The last S5145 is a false positive
+
+- **Observed.** SonarQube still reports `S5145` in `mailer.js:15`, the log used when no SMTP server is set.
+- **Cause.** Its data-flow (taint) analysis only counts a value as safe when the code changes it. A check that
+  throws, like ours, is not seen as a sanitizer, even if no bad value can pass it.
+- **Decision.** The team agreed to mark it as a false positive in SonarQube, with a comment that gives the reason
+  and points to the test. The other choice was to log an object instead of a string, a code change only to
+  satisfy the tool, with a less readable log.
+- **Finding for the report.** A tool result is not the truth: a reported issue can be already solved, and the
+  team has to read the data flow before deciding.
+
+## 2026-12-01: Bugs fixed, smells accepted (team PR 216)
+
+- **Observed.** 8 bugs: 5 `S2871` (sort without a compare function) and 3 `S9383` (promise not handled). None was
+  a real bug: the sorts are on text keys and dates `YYYY-MM-DD`, where text order is right, and the promises
+  already catch their own errors. The intent was only not written in the code.
+- **Decision.** Fix all 8 by making the intent explicit: `localeCompare` for the sorts, `void` for the promises.
+  The 18 code smells (12 `S8786` slow regular expressions, plus `S7773`, `S6845`, `S6852`, `S3516`) are accepted
+  in SonarQube by the team: maintainability is already A and the cost in time is higher than the gain. For this
+  study, some of them will be fixed in Sprint 4.
+- **Result.** To fill in after PR 216 reaches qa (snapshot `sprint-3-after-bugs`).
