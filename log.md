@@ -89,4 +89,10 @@
   The 18 code smells (12 `S8786` slow regular expressions, plus `S7773`, `S6845`, `S6852`, `S3516`) are accepted
   in SonarQube by the team: maintainability is already A and the cost in time is higher than the gain. For this
   study, some of them will be fixed in Sprint 4.
-- **Result.** To fill in after PR 216 reaches qa (snapshot `sprint-3-after-bugs`).
+- **Result.** PR 216 went into dev, but qa was waiting to be promoted to main with reliability D, so the same two
+  commits went to qa as a fix branch (team PR 224). Analysis of 2 Dec, 20:18 (aab447b): bugs from 8 to 0,
+  reliability D to A, quality gate green (was red). Snapshot `sprint-3-after-bugs` (20:46, db8347d) also has the
+  MH-21 frontend (team PR 223): all ratings A, 0 vulnerabilities, 0 bugs, 0 open smells, coverage 97%,
+  duplication 0.3% to 0.4% (4 to 7 blocks: the new page repeats the "Good to know" box of My hikes), 18,794 lines.
+- **Finding for the report.** Accepted smells leave the count (code smells 0), so the metric alone hides them: the
+  report has to list them from the decisions, not from the dashboard.

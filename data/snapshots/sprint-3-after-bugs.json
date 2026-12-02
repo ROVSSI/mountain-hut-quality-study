@@ -1,0 +1,29 @@
+{
+  "name": "sprint-3-after-bugs",
+  "source": "SonarQube Cloud",
+  "fetchedAt": "2026-12-02T20:49:58.365Z",
+  "analysis": {
+    "date": "2026-12-02T20:46:54+0000",
+    "revision": "db8347d466fa657917fbc72cb093b7277860579f",
+    "events": [
+      "VERSION: not provided"
+    ],
+    "vulnerabilities": 0,
+    "security_hotspots": 0,
+    "sqale_index": 0,
+    "sqale_rating": 1,
+    "duplicated_lines_density": 0.4,
+    "sqale_debt_ratio": 0,
+    "reliability_rating": 1,
+    "security_rating": 1,
+    "bugs": 0,
+    "complexity": 3321,
+    "cognitive_complexity": 1739,
+    "coverage": 97,
+    "duplicated_blocks": 7,
+    "ncloc": 18794,
+    "code_smells": 0
+  },
+  "issues": [],
+  "hotspots": []
+}
