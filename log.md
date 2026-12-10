@@ -96,3 +96,74 @@
   duplication 0.3% to 0.4% (4 to 7 blocks: the new page repeats the "Good to know" box of My hikes), 18,794 lines.
 - **Finding for the report.** Accepted smells leave the count (code smells 0), so the metric alone hides them: the
   report has to list them from the decisions, not from the dashboard.
+## 2026-12-10: Sprint 4 starting point
+
+- **Observed.** Snapshot `sprint-4-before-td` (qa, 10 Dec 14:59, 4bf9c75): all ratings A, 0 vulnerabilities,
+  0 bugs, 0 hotspots, 1 open code smell (`S7773`, `MenuEditor.jsx:161`, new since Sprint 3), coverage 95.6%,
+  duplication 0.3%, 19,040 lines of code. The snapshot keeps only the open issues: the 18 accepted in Sprint 3
+  are not in it. On the qa page they are 12 `S8786`, 2 `S7773`, 2 `S6845`, 1 `S6852`, 1 `S3516`, plus the
+  `S5145` false positive.
+- **Decision.** 3 hours of technical debt in Sprint 4 (YouTrack task MH-232), in the same order as Sprint 3:
+  security, reliability, maintainability. Before deciding, re-read the smells accepted in Sprint 3 one by one.
+
+## 2026-12-10: Vulnerable dependencies (team PR 251)
+
+- **Observed.** SonarQube reports 0 vulnerabilities, but `npm audit` on the client finds 6 vulnerable packages:
+  1 critical (`cross-spawn`), 2 high (`react-router`, `react-router-dom`), 3 moderate (`minimatch` and the
+  `eslint` packages that use it). The server has none.
+- **Cause.** SonarQube analyses the code we write, not the packages we install. Known vulnerabilities of packages
+  are published as advisories (GHSA), and only a dependency tool such as `npm audit` compares them with the
+  versions in `package-lock.json`.
+- **Decision.** `npm audit fix` without `--force`: every package moves to a fixed version inside the ranges of
+  `package.json` (react-router 7.18.4 to 7.18.7, eslint 10.13.0 to 10.16.0), so no code change. Only
+  `package-lock.json` changes; lint and build pass.
+- **Finding for the report.** The severity of an advisory is not the risk for the project. The critical one is in
+  a development tool (eslint) and only works on Windows; the high ones are in the only package that reaches the
+  users, and they concern server-side rendering, which the app does not use. All were fixed because the cost was
+  a few minutes. The team strategy has no dependency check: SonarQube alone left this debt invisible.
+
+## 2026-12-10: Number.parseFloat and Number.NaN (team PR 252)
+
+- **Observed.** `S7773` asks for `Number.parseFloat` and `Number.NaN` instead of the globals: 1 open
+  (`MenuEditor.jsx:161`) and 2 accepted in Sprint 3 (`bookingDates.js:35`, `dto/menus.js:21`).
+- **Decision.** Fix all 3: the `Number.` versions are the same functions and values, so the behaviour cannot
+  change, and the cost is 2 minutes each. Fixing the accepted ones too removes the rule from the project.
+
+## 2026-12-10: Slow regular expressions (team PR 256)
+
+- **Observed.** 12 `S8786`, all accepted in Sprint 3 as "cost higher than gain". A regular expression is slow
+  when one text can match it in many ways: when the match fails, the engine tries all of them. Measured with
+  Node on crafted texts of 40,000 characters: email 6.3 s, phone 2.9 s, trailing spaces 3.0 s, link 2.7 s; the
+  time grows four times when the length doubles. Node runs the server on one thread and Express accepts JSON
+  bodies up to 100 kB, so one request with such an email (sign up, log in) would block every user for about
+  10 s, and one menu of 100 kB (staff) about 18 s, because the 2,000 characters limit of the menu is checked
+  after that regular expression.
+- **Decision.** Read each of the 12 by who sends the text and how long it can be.
+  - Fixed, 9: the email and phone checks of the server (`dto/fields.js`) and their copies in the client
+    (`hikers.js`, `validateAuthForms.js`), rewritten so that each character matches in one way only; the trailing
+    spaces of the menu (`domain/menu.js:68`, `menuText.js:26`) with `trimEnd()`; the spaces around a text
+    (`menuText.js:163`) with `trimStart()` and `trimEnd()`. After the fix the same texts take 1 ms (40,000
+    characters) and 8 ms (menu of 100 kB).
+  - Accepted, 3, with the reason in a SonarQube comment: `domain/menu.js:27` runs only after the 2,000
+    characters limit (a few milliseconds at worst); `config.js:88` and `passwordReset.js:9` read `APP_URL`, set
+    in the server configuration and never by a user.
+  - The new email pattern also refuses `a@b..c`, `a@.b.c` and `a@b.c.`, which the old one let through by mistake.
+- **Problem met.** While rewriting the phone check, a wrong condition (`&&` in place of `|| !`) made the server
+  accept `abc` as a phone. All 310 unit tests still passed: no test sends a phone without digits. It was found by
+  trying the inputs by hand before the commit.
+- **Finding for the report.** The Sprint 3 decision was taken on the label of the rule (code smell, maintainability
+  already A), not on the code. Read again, two of the "smells" were a denial of service open to anyone: an
+  accepted issue has to be re-checked when the time is there. And paying back debt is a code change like any
+  other: where the tests are missing, it can add a bug.
+
+## 2026-12-10: Accessibility smells and the blocker (to do)
+
+- **Observed.** `S6845` (2): `tabIndex` on the scrollable menu boxes (`MenuCard.jsx:16`, `ReadMenuDialog.jsx:43`).
+  `S6852`: the menu editor (`contentEditable` with `role="textbox"`) is said not to be tabbable. `S3516`
+  (blocker): the error handler of `useMyHikes.js:43` returns `false` in both its branches.
+- **Plan.** `S6845`: false positive. The `tabIndex` lets a keyboard user focus the box and scroll it (WCAG 2.1.1);
+  the fix the rule suggests would make long menus unreachable by keyboard. `S6852`: also a false positive
+  (`contentEditable` is already reachable with Tab), but adding `tabIndex={0}` costs nothing and changes nothing.
+  `S3516`: the rule is right on the form, the value is the same on purpose; rewrite the handler with one return.
+- **Finding for the report.** Neither "always fix" nor "always accept" works: here one rule would harm the users
+  if followed, and the only blocker is a real, if small, readability problem.

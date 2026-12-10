@@ -1,0 +1,55 @@
+{
+  "name": "sprint-4-before-td",
+  "source": "SonarQube Cloud",
+  "fetchedAt": "2026-12-10T16:43:07.813Z",
+  "analysis": {
+    "date": "2026-12-10T14:59:27+0000",
+    "revision": "4bf9c7500215695b76d98560d7f2bdbc8043dd41",
+    "events": [
+      "VERSION: not provided"
+    ],
+    "vulnerabilities": 0,
+    "security_hotspots": 0,
+    "sqale_index": 2,
+    "sqale_rating": 1,
+    "duplicated_lines_density": 0.3,
+    "sqale_debt_ratio": 0,
+    "reliability_rating": 1,
+    "security_rating": 1,
+    "bugs": 0,
+    "complexity": 3402,
+    "cognitive_complexity": 1790,
+    "coverage": 95.6,
+    "duplicated_blocks": 7,
+    "ncloc": 19040,
+    "code_smells": 1
+  },
+  "issues": [
+    {
+      "key": "AaJanSK08PdkP5jsJ65R",
+      "rule": "javascript:S7773",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        },
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/components/MenuEditor/MenuEditor.jsx",
+      "line": 161,
+      "message": "Prefer `Number.parseFloat` over `parseFloat`.",
+      "effort": "2min",
+      "tags": [
+        "convention",
+        "editable-source",
+        "es2015"
+      ]
+    }
+  ],
+  "hotspots": []
+}
