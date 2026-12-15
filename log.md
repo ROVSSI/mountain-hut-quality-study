@@ -223,3 +223,24 @@
 - **Consequence.** A count before and after 9 Dec can change because of the rules, not the code. The local
   snapshots all use Community Build 26.11, so they are not affected; for the cloud numbers of Sprint 4 it is a
   threat to validity, to be named in the report.
+
+## 2026-12-15: The promotion of Sprint 4 and the outdated E2E tests (team PR 309)
+
+- **Observed.** The dev to qa batch (team PR 309) failed its E2E check: 55 of 339 tests, after 47 minutes. Not
+  a timeout of the CI: the story 23 frontend (team PR 279, merged into dev on 13 Dec without a review) changed
+  three things the old tests of MH-20, MH-21 and MH-22 still expected. Registering a hike became two steps
+  (**Review hike**, then **Register hike** in "Check your hike"), the request now also sends the party, the
+  Active hikes header became "N hikes · at least N people", and every staff card got a **Show party members**
+  button. Each test waited 30 seconds for a button that no longer exists. The story 23 mockup had warned that
+  the review step changes the MH-20 E2E tests, but no task was planned for it.
+- **Decision.** Update the tests, not the app: the app follows the mockup. Three spec files changed (commit
+  c7761a7 on the batch branch); run locally first (MH-20 and MH-22 passed, MH-21 needed a second fix for the
+  extra button), then the E2E check of the batch passed in CI. The batch was merged into qa the same evening.
+- **Result.** Snapshot `sprint-4-after-td` (ac829b9): quality gate passed, all ratings A, 0 bugs,
+  0 vulnerabilities, coverage 97.6%, duplication 0.3%, 21,363 lines of code. `S3516` and `S6852` are closed
+  (team PR 304). One new code smell came with the story 23 code: `S6848`, a non-native interactive element in
+  `client/src/components/HikeReviewDialog/PartyEditor.jsx:25` (5 min).
+- **Finding for the report.** Third case in one sprint of a problem written on dev and found only at the batch:
+  the two bugs of team PR 302, the outdated E2E tests, and the new `S6848`. The cause is the same: the Pull
+  Requests into dev get neither the SonarQube analysis nor the E2E tests, and a review is not required. The
+  later a problem is found, the closer to the demo it is fixed.
