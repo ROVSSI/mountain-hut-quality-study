@@ -227,7 +227,6 @@
     "date": "2026-12-15T16:32:46+0000",
     "revision": "26b0af8d1c6c150f17a006e6fea3fdc74f7ca81f",
     "events": [
-      "VERSION: not provided",
       "QUALITY_GATE: Green (was Red)"
     ],
     "vulnerabilities": 0,
@@ -245,5 +244,27 @@
     "duplicated_blocks": 7,
     "ncloc": 20301,
     "code_smells": 0
+  },
+  {
+    "date": "2026-12-15T21:34:43+0000",
+    "revision": "ac829b975d9f5b10eedc6286ffdae61bb18a4d8d",
+    "events": [
+      "VERSION: not provided"
+    ],
+    "vulnerabilities": 0,
+    "security_hotspots": 0,
+    "sqale_index": 5,
+    "sqale_rating": 1,
+    "duplicated_lines_density": 0.3,
+    "sqale_debt_ratio": 0,
+    "reliability_rating": 1,
+    "security_rating": 1,
+    "bugs": 0,
+    "complexity": 3991,
+    "cognitive_complexity": 2145,
+    "coverage": 97.6,
+    "duplicated_blocks": 7,
+    "ncloc": 21363,
+    "code_smells": 1
   }
 ]

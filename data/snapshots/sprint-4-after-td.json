@@ -1,0 +1,54 @@
+{
+  "name": "sprint-4-after-td",
+  "source": "SonarQube Cloud",
+  "fetchedAt": "2026-12-15T21:45:37.820Z",
+  "analysis": {
+    "date": "2026-12-15T21:34:43+0000",
+    "revision": "ac829b975d9f5b10eedc6286ffdae61bb18a4d8d",
+    "events": [
+      "VERSION: not provided"
+    ],
+    "vulnerabilities": 0,
+    "security_hotspots": 0,
+    "sqale_index": 5,
+    "sqale_rating": 1,
+    "duplicated_lines_density": 0.3,
+    "sqale_debt_ratio": 0,
+    "reliability_rating": 1,
+    "security_rating": 1,
+    "bugs": 0,
+    "complexity": 3991,
+    "cognitive_complexity": 2145,
+    "coverage": 97.6,
+    "duplicated_blocks": 7,
+    "ncloc": 21363,
+    "code_smells": 1
+  },
+  "issues": [
+    {
+      "key": "AaJ7obm7lwd1oKt-Qpef",
+      "rule": "javascript:S6848",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "client/src/components/HikeReviewDialog/PartyEditor.jsx",
+      "line": 25,
+      "message": "Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element.",
+      "effort": "5min",
+      "tags": [
+        "accessibility",
+        "react"
+      ]
+    }
+  ],
+  "hotspots": []
+}
