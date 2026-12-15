@@ -167,3 +167,24 @@
   `S3516`: the rule is right on the form, the value is the same on purpose; rewrite the handler with one return.
 - **Finding for the report.** Neither "always fix" nor "always accept" works: here one rule would harm the users
   if followed, and the only blocker is a real, if small, readability problem.
+
+## 2026-12-15: Sprint 3 release snapshot (Demo 3)
+
+- **Observed.** Snapshot `sprint-3-local`: the release commit 2ad2f1e (tag `sprint-3`, the last merge into main
+  before the Demo 3 freeze, 3 Dec 23:06), analysed with SonarQube Community Build 26.11 in Docker, the study
+  scope and the server coverage of that commit (1,073 tests, all passing). 18,809 lines of code, 18 code smells
+  (12 `S8786`, 2 `S6845`, 2 `S7773`, 1 `S6852`, 1 `S3516`), 263 min of debt, 0 bugs, 1 vulnerability, 0 hotspots,
+  duplication 0.4%, server coverage 97.0%, cognitive complexity 1,739. Ratings: reliability A, security B,
+  maintainability A.
+- **Check.** The cloud history has no analysis between 30 Nov and 9 Dec, so the comparison is with the qa result
+  recorded on 2 Dec in the team's `TD_strategy.md`: the same 18 code smells, 0 bugs, coverage 97%, duplication
+  0.4%. The only difference is security: A in the cloud, B here.
+- **Finding.** The difference is a second change of scope, like the one of 18 Nov. The vulnerability is
+  `docker:S6471` (the image runs as root) in `demo/Dockerfile`, already counted in Sprint 2, locally and in the
+  cloud. On 30 Nov the team left `demo/**` out of the cloud analysis (commit 2cdbd8b), so the cloud stopped
+  counting it and shows the issue as fixed. The study scope was not changed, so Sprint 1 to Sprint 3 stay
+  comparable: with the same scope the issue is still there. It is intentional: the demo image starts as root
+  to prepare PostgreSQL, then `su-exec` gives each process to its own user. The security A of the cloud in
+  Sprint 3 comes partly from no longer analysing the file, not from a fix.
+- **Note.** A new local server does not know the issues accepted in the cloud, so the 18 smells accepted in
+  Sprint 3 are counted as open here. This is the same as in Sprint 1 and Sprint 2, when no issue was accepted.

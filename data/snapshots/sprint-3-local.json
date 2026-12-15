@@ -1,0 +1,428 @@
+{
+  "name": "sprint-3-local",
+  "source": "SonarQube Community Build 26.11.0.134175 (local)",
+  "fetchedAt": "2026-12-15T16:24:53.785Z",
+  "analysis": {
+    "revision": "2ad2f1e",
+    "coverage": 97,
+    "complexity": 3321,
+    "reliability_rating": 1,
+    "code_smells": 18,
+    "duplicated_lines_density": 0.4,
+    "security_rating": 2,
+    "sqale_debt_ratio": 0,
+    "security_hotspots": 0,
+    "sqale_index": 263,
+    "sqale_rating": 1,
+    "bugs": 0,
+    "cognitive_complexity": 1739,
+    "duplicated_blocks": 7,
+    "ncloc": 18809,
+    "vulnerabilities": 1
+  },
+  "issues": [
+    {
+      "key": "239d4e70-2091-4220-916e-048a3552b63c",
+      "rule": "javascript:S6845",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "client/src/components/MenuCard/MenuCard.jsx",
+      "line": 16,
+      "message": "`tabIndex` should only be declared on interactive elements.",
+      "effort": "5min",
+      "tags": [
+        "accessibility",
+        "react"
+      ]
+    },
+    {
+      "key": "160429e3-5c5e-438a-ba00-8af83d6a958c",
+      "rule": "javascript:S6852",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "client/src/components/MenuEditor/MenuEditor.jsx",
+      "line": 192,
+      "message": "Elements with the 'textbox' interactive role must be tabbable.",
+      "effort": "5min",
+      "tags": [
+        "accessibility",
+        "react"
+      ]
+    },
+    {
+      "key": "b079065e-836f-4bdd-8653-12b3e48195b3",
+      "rule": "javascript:S6845",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "client/src/components/ReadMenuDialog/ReadMenuDialog.jsx",
+      "line": 43,
+      "message": "`tabIndex` should only be declared on interactive elements.",
+      "effort": "5min",
+      "tags": [
+        "accessibility",
+        "react"
+      ]
+    },
+    {
+      "key": "516bc32e-e514-47f7-9a56-9a9d7ff78ae3",
+      "rule": "javascript:S3516",
+      "type": "CODE_SMELL",
+      "severity": "BLOCKER",
+      "impacts": [
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "BLOCKER"
+        }
+      ],
+      "file": "client/src/hooks/useMyHikes.js",
+      "line": 43,
+      "message": "Refactor this function to not always return the same value.",
+      "effort": "4min",
+      "tags": [
+        "editable-source"
+      ]
+    },
+    {
+      "key": "9c3576c4-91c7-4322-8e1a-8d5a4c37dc39",
+      "rule": "javascript:S7773",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "client/src/lib/bookingDates.js",
+      "line": 35,
+      "message": "Prefer `Number.NaN` over `NaN`.",
+      "effort": "2min",
+      "tags": [
+        "convention",
+        "es2015",
+        "editable-source"
+      ]
+    },
+    {
+      "key": "9b1795f0-6347-47eb-9098-fcc2359277b3",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/lib/hikers.js",
+      "line": 16,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "805673f5-b41f-4707-b6fc-eee5180951c8",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/lib/hikers.js",
+      "line": 17,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "dc10565e-2906-4e96-b724-042fe7f3f883",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/lib/menuText.js",
+      "line": 25,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "8916d203-3a58-4690-a343-86d323a0617c",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/lib/menuText.js",
+      "line": 160,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "59d6eff2-f58b-4290-8648-ddbd8472bdee",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/lib/validateAuthForms.js",
+      "line": 7,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "a37bbf17-a99a-4615-9add-2575b8803e9c",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "client/src/lib/validateAuthForms.js",
+      "line": 8,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "d5af7f3f-67a2-459d-bd64-d50fd54bd5dc",
+      "rule": "docker:S6471",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "demo/Dockerfile",
+      "line": 19,
+      "message": "Setting the default user as \"root\" might unnecessarily make the application unsafe. Make sure it is safe here.",
+      "effort": "15min",
+      "tags": [
+        "cwe",
+        "dockerfile",
+        "former-hotspot"
+      ]
+    },
+    {
+      "key": "05df2f08-2481-4e2e-a837-d3ef5ccf2b95",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/config.js",
+      "line": 88,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "7d3f2263-9e26-4f14-84d3-ee40322ba0ac",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/domain/menu.js",
+      "line": 27,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "cb60c15b-bb34-468e-900d-ce4184e246d1",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/domain/menu.js",
+      "line": 68,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "88c51ce8-2d69-4d4d-90a0-edda8c90b416",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/domain/passwordReset.js",
+      "line": 9,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "422e64d5-c715-48f0-904f-3239fd73f519",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/dto/fields.js",
+      "line": 8,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "4a573277-f472-4ae3-849d-0d2285dcfa0d",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/dto/fields.js",
+      "line": 9,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "7490f764-d62e-4040-a0c5-d5c805052aec",
+      "rule": "javascript:S7773",
+      "type": "CODE_SMELL",
+      "severity": "MINOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "server/src/dto/menus.js",
+      "line": 21,
+      "message": "Prefer `Number.NaN` over `NaN`.",
+      "effort": "2min",
+      "tags": [
+        "convention",
+        "es2015",
+        "editable-source"
+      ]
+    }
+  ],
+  "hotspots": []
+}
