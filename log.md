@@ -156,7 +156,7 @@
   accepted issue has to be re-checked when the time is there. And paying back debt is a code change like any
   other: where the tests are missing, it can add a bug.
 
-## 2026-12-10: Accessibility smells and the blocker (to do)
+## 2026-12-10: Accessibility smells and the blocker
 
 - **Observed.** `S6845` (2): `tabIndex` on the scrollable menu boxes (`MenuCard.jsx:16`, `ReadMenuDialog.jsx:43`).
   `S6852`: the menu editor (`contentEditable` with `role="textbox"`) is said not to be tabbable. `S3516`
@@ -167,6 +167,14 @@
   `S3516`: the rule is right on the form, the value is the same on purpose; rewrite the handler with one return.
 - **Finding for the report.** Neither "always fix" nor "always accept" works: here one rule would harm the users
   if followed, and the only blocker is a real, if small, readability problem.
+- **Result (15 Dec, team PR 304).** `S3516` and `S6852` fixed as planned: the error handler keeps its side effects
+  inside one condition (only the latest request may change the page) and ends with a single `return false`; the
+  editor gets `tabIndex={0}`. Lint, build and the 206 client tests pass. They close in SonarQube when the next batch
+  reaches qa. `S6845` stays accepted (won't fix), with the keyboard reason.
+- **Problem met.** The first rewrite of `S3516` changed the behaviour: it joined the two conditions as
+  `error.status === 401 || mine !== lastLoad.current`, so a stale answer would have logged the hiker out, for
+  any error. Lint passed and no test covers a stale failed load; it was caught by reading the diff before the
+  commit. Second case, after the phone check, where paying back debt could add a bug.
 
 ## 2026-12-15: Sprint 3 release snapshot (Demo 3)
 
@@ -188,3 +196,30 @@
   Sprint 3 comes partly from no longer analysing the file, not from a fix.
 - **Note.** A new local server does not know the issues accepted in the cloud, so the 18 smells accepted in
   Sprint 3 are counted as open here. This is the same as in Sprint 1 and Sprint 2, when no issue was accepted.
+
+## 2026-12-15: Two bugs blocked qa for two days (team PR 302)
+
+- **Observed.** The analysis of qa on 13 Dec (afb6328, the merge of the dev to qa batch, team PR 274) turned the
+  quality gate red: reliability on new code C, A required. Two bugs came with the batch: `S6959`, a `reduce`
+  without a start value (`server/src/domain/overdueHike.js:89`, story 24), and `S7727`, a function passed
+  directly to `map` (`server/src/dto/hikes.js:94`, story 23). The SonarQube analysis of PR 274 had already
+  failed on them, but the team gate is informational, so the batch was merged.
+- **Decision.** Both fixed in one `fix/*` branch into qa, as the team strategy says for a batch already on qa:
+  the `reduce` starts from `group[0]` (same result, ties included, and no error on an empty group), the `map`
+  passes its two arguments explicitly. Both were harmless today (no group is empty, the function wants the
+  index), but cost one line each. Merged on 15 Dec; the analysis of 26b0af8 turned the gate green again.
+  Snapshot `sprint-4-after-bugs`: all ratings A, 0 open issues, 0 hotspots, coverage 97.5%, duplication 0.3%,
+  20,301 lines of code.
+- **Finding for the report.** The debt was visible, but late and without effect. SonarQube analyses only qa and
+  the Pull Requests into it, so code written on dev is first checked at the batch, days after it was written;
+  and since the gate does not block a merge, a red analysis still reached qa, which stayed red for about two
+  days. Analysing the Pull Requests into dev, or making the gate block the dev to qa merge, would catch it where
+  it is written.
+
+## 2026-12-15: A rule change in the cloud on 9 Dec
+
+- **Observed.** The refreshed cloud history marks the analysis of 9 Dec (43c5204) with "Changes in Sonar way core
+  (js)": SonarQube Cloud updated its JavaScript rules that day.
+- **Consequence.** A count before and after 9 Dec can change because of the rules, not the code. The local
+  snapshots all use Community Build 26.11, so they are not affected; for the cloud numbers of Sprint 4 it is a
+  threat to validity, to be named in the report.
