@@ -73,7 +73,7 @@ What the cloud dashboard showed at the end of each sprint, on `qa`:
   lines), 73% less debt (263 to 70 minutes), and the debt per 1,000 lines from 14.0 to 3.3 minutes. This is the
   effect of the Sprint 4 work of section 4.
 - What is left in the Sprint 4 release is exactly what was decided: the 5 accepted smells of section 5
-  (3 `S8786` of 20 minutes, 2 `S6845` of 5 minutes: the whole 70 minutes of debt) and the intentional
+  (3 `S8786` at 20 minutes each, 2 `S6845` at 5 minutes each: the whole 70 minutes of debt) and the intentional
   `docker:S6471`. No issue in it is open without a decision.
 - Coverage stayed between 96.9% and 97.6% in every sprint, and duplication under 0.5%. These two were never a
   problem.
