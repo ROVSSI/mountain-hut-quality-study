@@ -244,3 +244,20 @@
   the two bugs of team PR 302, the outdated E2E tests, and the new `S6848`. The cause is the same: the Pull
   Requests into dev get neither the SonarQube analysis nor the E2E tests, and a review is not required. The
   later a problem is found, the closer to the demo it is fixed.
+
+## 2026-12-16: The last smell of Sprint 4 (team PR 310) and the final cloud result
+
+- **Observed.** After the promotion, qa had one open issue: `S6848` in `PartyEditor.jsx:25`, a key handler on a
+  `div` (Enter saves the party member being edited). The `div` is not interactive, so the rule asks to move the
+  handler.
+- **Decision.** Move the handler to the three text fields of the member, where the key is actually pressed. Same
+  behaviour (Enter in a field saves the member instead of submitting the dialog), no `div` handler left. Lint,
+  build and the 206 client tests pass. The same pull request updated the Sprint 4 result in the team's
+  `TD_strategy.md`.
+- **Result.** PR 310 went into dev on 15 Dec, and reached qa with the dev to qa batch of 16 Dec (team PR 314).
+  Analysis of 16 Dec 16:54 (ce69b55): `S6848` fixed, quality gate passed, all ratings A, 0 bugs,
+  0 vulnerabilities, 0 hotspots, 0 open code smells, 0 min of debt, coverage 97.6%, duplication 0.3%, 21,460
+  lines of code. Snapshot `sprint-4-final`. The issues left are 5 accepted (3 `S8786`, 2 `S6845`) and 1 false
+  positive (`S5145`), each with its reason in a SonarQube comment.
+- **Note.** Only SonarQube's own branch, qa, is analysed: the promotion to main (team PR 315, the release of
+  Demo 4) changes nothing in the cloud.
