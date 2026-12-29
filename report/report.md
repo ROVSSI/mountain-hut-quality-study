@@ -54,7 +54,7 @@ new local server does not know the decisions taken in the cloud.
 | 1 (6 Nov) | 1493f97 | 7,505 | 3 | 1 | 5 | 82 | 10.9 | 0.0% | 96.9% | D | B |
 | 2 (20 Nov) | 595796b | 12,749 | 7 | 2 | 9 | 162 | 12.7 | 0.2% | 97.3% | D | B |
 | 3 (4 Dec) | 2ad2f1e | 18,809 | 0 | 1 | 18 | 263 | 14.0 | 0.4% | 97.0% | A | B |
-| 4 (18 Dec) | ba9c311 | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ |
+| 4 (18 Dec) | ba9c311 | 21,475 | 0 | 1 | 5 | 70 | 3.3 | 0.3% | 97.6% | A | B |
 
 What the cloud dashboard showed at the end of each sprint, on `qa`:
 
@@ -69,13 +69,19 @@ What the cloud dashboard showed at the end of each sprint, on `qa`:
   and the debt per 1,000 lines went from 10.9 to 14.0 minutes. The same few rules made most of the issues and
   came back in new code (sorts without a compare function, slow regular expressions, promises not handled):
   habits, not single mistakes.
+- Sprint 4 is the first release where the debt fell while the code grew: 14% more code (18,809 to 21,475
+  lines), 73% less debt (263 to 70 minutes), and the debt per 1,000 lines from 14.0 to 3.3 minutes. This is the
+  effect of the Sprint 4 work of section 4.
+- What is left in the Sprint 4 release is exactly what was decided: the 5 accepted smells of section 5
+  (3 `S8786` of 20 minutes, 2 `S6845` of 5 minutes: the whole 70 minutes of debt) and the intentional
+  `docker:S6471`. No issue in it is open without a decision.
 - Coverage stayed between 96.9% and 97.6% in every sprint, and duplication under 0.5%. These two were never a
   problem.
-- The local Sprint 3 vulnerability is `docker:S6471`: the demo image starts as root (`demo/Dockerfile`). It is
+- The local vulnerability of Sprint 3 and Sprint 4 is `docker:S6471`: the demo image starts as root (`demo/Dockerfile`). It is
   intentional (the image prepares PostgreSQL as root, then gives each process to its own user) and the cloud
-  stopped counting it on 30 Nov (finding 1). It is the only reason for the security B of the local Sprint 3.
-- The dashboard and the release table tell two different stories for Sprint 3: 0 open smells in the cloud, 18
-  in the local analysis. The difference is the 18 smells the team accepted. Section 6 comes back to this.
+  stopped counting it on 30 Nov (finding 1). It is the only reason for the security B of the local Sprint 3 and Sprint 4.
+- The dashboard and the release table tell two different stories: 0 open smells in the cloud, 18 (Sprint 3) and
+  5 (Sprint 4) in the local analysis. The difference is the smells the team accepted. Section 6 comes back to this.
 
 ## 4. Improvements made
 

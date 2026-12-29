@@ -261,3 +261,17 @@
   positive (`S5145`), each with its reason in a SonarQube comment.
 - **Note.** Only SonarQube's own branch, qa, is analysed: the promotion to main (team PR 315, the release of
   Demo 4) changes nothing in the cloud.
+
+## 2026-12-29: Sprint 4 release snapshot (Demo 4)
+
+- **Observed.** Snapshot `sprint-4-local`: the release commit ba9c311 (tag `sprint-4`, the last merge into main
+  before the Demo 4 freeze, 16 Dec), analysed with a new SonarQube Community Build 26.11 in Docker (the same
+  version as Sprints 1 to 3), the study scope and the server coverage of that commit (1,384 tests, all passing).
+  21,475 lines of code, 0 bugs, 1 vulnerability, 5 code smells, 70 min of debt, 0 hotspots, duplication 0.3%,
+  server coverage 97.6%, cognitive complexity 2,167. Ratings: reliability A, security B, maintainability A.
+- **Check.** The 6 issues are exactly the decided ones: the 3 `S8786` and 2 `S6845` accepted in Sprint 4, and
+  `docker:S6471` in `demo/Dockerfile` (see 15 Dec). The cloud result of the same code (`sprint-4-final`) has the
+  same coverage and duplication, and 0 open issues because the accepted ones are hidden and `demo/**` is out of
+  its scope.
+- **Finding.** First release where the debt fell while the code grew: code +14%, debt -73% (263 to 70 min), debt
+  per 1,000 lines from 14.0 to 3.3 min.

@@ -1,0 +1,155 @@
+{
+  "name": "sprint-4-local",
+  "source": "SonarQube Community Build 26.11.0.134175 (local)",
+  "fetchedAt": "2026-12-29T14:15:26.021Z",
+  "analysis": {
+    "revision": "ba9c311",
+    "coverage": 97.6,
+    "complexity": 4046,
+    "reliability_rating": 1,
+    "code_smells": 5,
+    "duplicated_lines_density": 0.3,
+    "security_rating": 2,
+    "sqale_debt_ratio": 0,
+    "security_hotspots": 0,
+    "sqale_index": 70,
+    "sqale_rating": 1,
+    "bugs": 0,
+    "cognitive_complexity": 2167,
+    "duplicated_blocks": 7,
+    "ncloc": 21475,
+    "vulnerabilities": 1
+  },
+  "issues": [
+    {
+      "key": "aa21df75-c47a-4b92-b5c7-b71e73a7a137",
+      "rule": "javascript:S6845",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "client/src/components/MenuCard/MenuCard.jsx",
+      "line": 16,
+      "message": "`tabIndex` should only be declared on interactive elements.",
+      "effort": "5min",
+      "tags": [
+        "accessibility",
+        "react"
+      ]
+    },
+    {
+      "key": "b8d16087-5ebd-43ad-b0bf-b554f01c6d8f",
+      "rule": "javascript:S6845",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        },
+        {
+          "softwareQuality": "MAINTAINABILITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "client/src/components/ReadMenuDialog/ReadMenuDialog.jsx",
+      "line": 43,
+      "message": "`tabIndex` should only be declared on interactive elements.",
+      "effort": "5min",
+      "tags": [
+        "accessibility",
+        "react"
+      ]
+    },
+    {
+      "key": "0c7d1bfc-13f6-439b-ac7c-428661ffe7ea",
+      "rule": "docker:S6471",
+      "type": "VULNERABILITY",
+      "severity": "MINOR",
+      "impacts": [
+        {
+          "softwareQuality": "SECURITY",
+          "severity": "LOW"
+        }
+      ],
+      "file": "demo/Dockerfile",
+      "line": 19,
+      "message": "Setting the default user as \"root\" might unnecessarily make the application unsafe. Make sure it is safe here.",
+      "effort": "15min",
+      "tags": [
+        "cwe",
+        "dockerfile",
+        "former-hotspot"
+      ]
+    },
+    {
+      "key": "4ce99f2b-5350-40e1-9129-2b5ae635a7bb",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/config.js",
+      "line": 88,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "18455ac9-c797-4486-b744-db85f71f138b",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/domain/menu.js",
+      "line": 27,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    },
+    {
+      "key": "ab600ee5-370c-4dbe-9a92-5d70a839b855",
+      "rule": "javascript:S8786",
+      "type": "CODE_SMELL",
+      "severity": "MAJOR",
+      "impacts": [
+        {
+          "softwareQuality": "RELIABILITY",
+          "severity": "MEDIUM"
+        }
+      ],
+      "file": "server/src/domain/passwordReset.js",
+      "line": 9,
+      "message": "Simplify this regular expression to reduce its runtime, as it has super-linear performance due to backtracking.",
+      "effort": "20min",
+      "tags": [
+        "regex",
+        "performance"
+      ]
+    }
+  ],
+  "hotspots": []
+}

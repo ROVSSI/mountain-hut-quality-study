@@ -3,3 +3,4 @@ sprint,revision,source,ncloc,code_smells,debt_min,bugs,vulnerabilities,hotspots,
 2,595796b,local,12749,9,162,7,2,0,0.2,97.3,D,B,1066
 2,5bc9def,cloud,12786,9,162,7,3,0,0.2,97.3,D,B,1066
 3,2ad2f1e,local,18809,18,263,0,1,0,0.4,97.0,A,B,1739
+4,ba9c311,local,21475,5,70,0,1,0,0.3,97.6,A,B,2167
